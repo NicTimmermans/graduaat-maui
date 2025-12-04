@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
+             xmlns:viewmodels="clr-namespace:ITC2Wedstrijd.ViewModels"
+             xmlns:models="clr-namespace:ITC2Wedstrijd.Models" 
+             x:Class="ITC2Wedstrijd.Views.PloegPage"
+             x:DataType="viewmodels:PloegViewModel" 
+             Title="{Binding Title}">
+
+    <Grid RowDefinitions="*" ColumnDefinitions="*, *">
+        <CollectionView Grid.Row="0" Grid.Column="0"  SelectionMode="Single" ItemsSource="{Binding Ploeg}" EmptyView="No items to display" SelectedItem="{Binding SelectedPloeg}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Ploeg">
+                    <VerticalStackLayout Padding="5">
+                        <Label FontSize="14" Text="{Binding Naam}"/>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <ActivityIndicator IsVisible="{Binding IsBusy}" IsRunning="{Binding IsBusy}" HorizontalOptions="Fill" VerticalOptions="Center" Color="{StaticResource Primary}" Grid.RowSpan="1" Grid.ColumnSpan="1" />
+
+        <ScrollView Grid.Row="0" Grid.Column="1">
+            <StackLayout >
+                <VerticalStackLayout  Spacing="10">
+                    <Label Text="{Binding ActieLabel}" FontSize="Header"/>
+                    <Label Text="{Binding ValidatieOutput}" TextColor="Red" />
+                    <Label Text="Naam" />
+                    <Entry Placeholder="Naam" Text="{Binding SelectedPloeg.Naam}" />
+                    <Label Text="Kies een categorie" />
+                    <Label Text="{Binding SelectedPloeg.Categorie.Naam}"/>
+                    <Picker x:Name="PickerCategorie" ItemsSource="{Binding Categorie}" SelectedItem="{Binding SelectedPloeg.Categorie, Mode=TwoWay}"  ItemDisplayBinding="{Binding Naam}"/>
+                    <Label Text="Kies een club" />
+                    <Picker ItemsSource="{Binding Club}" SelectedItem="{Binding SelectedPloeg.Club}"  ItemDisplayBinding="{Binding Naam}" />
+                    <Label Text="Kies een sport" />
+                    <Picker ItemsSource="{Binding Sport}" SelectedItem="{Binding SelectedPloeg.Sport}"  ItemDisplayBinding="{Binding Naam}" />
+                    
+                    <HorizontalStackLayout Spacing="10">
+                        <Button Text="Toevoegen" Command="{Binding ToevoegenCommand}"/>
+                        <Button Text="Wijzigen" Command="{Binding WijzigenCommand}"/>
+                        <Button Text="Verwijderen" Command="{Binding VerwijderenCommand}"/>
+                        <Button Text="Deselecteren" Command="{Binding DeselecterenCommand}"/>
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout Spacing="10">
+                        <Button Text="Speler toewijzen" Command="{Binding GoToToewijzenCommand}"/>
+                        <Button Text="Trainer toewijzen" Command="{Binding GoToTrainerCommand}"/>
+                    </HorizontalStackLayout>
+
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="10" IsVisible="{Binding Enabled}" Margin="0,10,0,0">
+                    <HorizontalStackLayout HorizontalOptions="Center">
+                        <Label Text="{Binding SelectedPloeg.Naam}" FontSize="Header" Padding="0,0,100,0"/>
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Gewonnen,StringFormat='Gewonnen: {0}'}" />
+                            <Label Text="{Binding Gelijk,StringFormat='Gelijk: {0}'}" />
+                            <Label Text="{Binding Verloren,StringFormat='Verloren: {0}'}" />
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                    <Label Text="Naam" />
+                    <Entry Placeholder="Naam" Text="{Binding PloegZoekterm}" />
+
+                    <HorizontalStackLayout Spacing="10">
+                        <Button Text="Zoeken" Command="{Binding ZoekenCommand}"/>
+                        <Button Text="Deselecteren" Command="{Binding DeselecterenCommand}"/>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </StackLayout>
+
+        </ScrollView>
+
+
+    </Grid>
+</ContentPage>

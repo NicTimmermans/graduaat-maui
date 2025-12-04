@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="ITC2Wedstrijd.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:ITC2Wedstrijd.Views"
+    FlyoutBehavior="Disabled"
+    FlyoutWidth="200"
+    Title="ITC2Wedstrijd">
+
+    <TabBar>
+        <Tab Title="Beheer" Route="Beheer">
+            <ShellContent Title="Home" 
+                          Route="Home"
+                    ContentTemplate="{DataTemplate views:MainPage}"/>
+            <ShellContent Title="Categorie"
+                          Route="Categorie"
+                    ContentTemplate="{DataTemplate views:CategoriePage}" />
+            <ShellContent Title="Club"
+                          Route="Club"
+                    ContentTemplate="{DataTemplate views:ClubPage}" />
+            <ShellContent Title="Sport"
+                          Route="Sport"
+                    ContentTemplate="{DataTemplate views:SportPage}" />
+            <ShellContent Title="Speler"
+                          Route="Speler"
+                    ContentTemplate="{DataTemplate views:SpelerPage}" />
+            <ShellContent Title="Ploeg"
+                          Route="Ploeg"
+                    ContentTemplate="{DataTemplate views:PloegPage}" />
+            <ShellContent Title="Wedstrijden"
+                          Route="Wedstrijden"
+                    ContentTemplate="{DataTemplate views:WedstrijdenPage}" />
+            <ShellContent Title="Teams"
+                          Route="Teams"
+                    ContentTemplate="{DataTemplate views:TeamsPage}" />
+        </Tab>
+        <Tab Title="Overzicht" Route="Overzicht">
+            <ShellContent Title="OverzichtPloegen"
+                          Route="OverzichtPloegen"
+                ContentTemplate="{DataTemplate views:OverzichtPloegenPage}" />
+            <ShellContent Title="OverzichtSpeler"
+                          Route="OverzichtSpeler"
+                ContentTemplate="{DataTemplate views:OverzichtSpelerPage}" />
+        </Tab>
+
+    </TabBar>
+
+
+
+
+</Shell>

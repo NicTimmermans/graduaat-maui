@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ITC2Wedstrijd.Views.OverzichtSpelerPage"
+            xmlns:viewmodel="clr-namespace:ITC2Wedstrijd.ViewModels"
+            xmlns:model="clr-namespace:ITC2Wedstrijd.Models" 
+            x:DataType="viewmodel:OverzichtSpelerViewModel"
+            Title="{Binding Title}">
+    <ScrollView>
+        <VerticalStackLayout>
+            <CollectionView  SelectionMode="None" ItemsSource="{Binding Ploeg}" EmptyView="No items to display">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="model:Ploeg">
+                        <VerticalStackLayout Padding="5">
+                            <Label FontSize="Subtitle" Padding="0,0,0,20" Text="{Binding Naam}" BackgroundColor="LightGray"/>
+
+                            <CollectionView SelectionMode="None" ItemsSource="{Binding Spelers}" EmptyView="No items to display">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate x:DataType="model:Speler">
+                                        <VerticalStackLayout Padding="5">
+                                            <Label FontSize="14" Text="{Binding VolledigeNaam, StringFormat='- {0}'}"/>
+                                        </VerticalStackLayout>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

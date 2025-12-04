@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ITC2Wedstrijd.Views.WedstrijdenPage"
+            xmlns:viewmodel="clr-namespace:ITC2Wedstrijd.ViewModels"
+            xmlns:model="clr-namespace:ITC2Wedstrijd.Models" 
+            x:DataType="viewmodel:WedstrijdenViewModel"
+            Title="{Binding Title}">
+    <Grid RowDefinitions="*" ColumnDefinitions="*, *">
+        <CollectionView Grid.Row="0" Grid.Column="0" SelectionMode="Single" ItemsSource="{Binding Wedstrijden}" EmptyView="No items to display" SelectedItem="{Binding SelectedWedstrijd}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="model:Wedstrijd">
+                    <VerticalStackLayout Padding="5">
+                        <Label FontSize="14" Text="{Binding .}" />
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <ActivityIndicator IsVisible="{Binding IsBusy}" IsRunning="{Binding IsBusy}" HorizontalOptions="Fill" VerticalOptions="Center" Color="{StaticResource Primary}" Grid.RowSpan="1" Grid.ColumnSpan="1" />
+        <ScrollView Grid.Row="0" Grid.Column="1">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="{Binding ActieLabel}" FontSize="Header"/>
+                <Label Text="{Binding ValidatieOutput}" TextColor="Red" />
+                <Label Text="Selecteer de datum van de wedstrijd" />
+                <DatePicker Date="{Binding SelectedWedstrijd.Datum}" Format="dd/mm/yyyy"/>
+                <Label Text="Selecteer ploeg 1" />
+                <Picker ItemsSource="{Binding Ploegen}" SelectedItem="{Binding SelectedWedstrijd.Ploeg1}"  />
+                <Label Text="Selecteer ploeg 2" />
+                <Picker ItemsSource="{Binding Ploegen}" SelectedItem="{Binding SelectedWedstrijd.Ploeg2}"  />
+                <Label Text="Geef de uitslag van ploeg 1" />
+                <Entry Placeholder="0" Text="{Binding SelectedWedstrijd.UitslagPloeg1}" />
+                <Label Text="Geef de uitslag van ploeg 2" />
+                <Entry Placeholder="0" Text="{Binding SelectedWedstrijd.UitslagPloeg2}" />
+
+                <HorizontalStackLayout Spacing="10">
+                    <Button Text="Toevoegen" Command="{Binding ToevoegenCommand}"/>
+                    <Button Text="Wijzigen" Command="{Binding WijzigenCommand}"/>
+                    <Button Text="Verwijderen" Command="{Binding VerwijderenCommand}"/>
+                    <Button Text="Deselecteren" Command="{Binding DeselecterenCommand}"/>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+
+        </ScrollView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ITC2Wedstrijd.Views.TeamsPage"
+             xmlns:viewmodel="clr-namespace:ITC2Wedstrijd.ViewModels"
+             xmlns:model="clr-namespace:ITC2Wedstrijd.Models" 
+             x:DataType="viewmodel:TeamsViewModel"
+             Title="{Binding Title}">
+    <ScrollView>
+        <VerticalStackLayout>
+            <Entry Placeholder="Team" Text="{Binding FilterInput}" WidthRequest="180" />
+            <Button Text="Teams Ophalen" Command="{Binding TeamsOphalenCommand}"/>
+            <HorizontalStackLayout></HorizontalStackLayout>
+            <CollectionView SelectionMode="None" ItemsSource="{Binding TeamsDisplayList}" EmptyView="" ItemsLayout="VerticalGrid, 5">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="model:Team">
+                        <Grid Padding="50">
+                            <VerticalStackLayout VerticalOptions="End">
+                                <Image Aspect="AspectFill" WidthRequest="180" Source="{Binding StrBadge}"></Image>
+                                <Label FontSize="14" HorizontalOptions="Center" Text="{Binding StrTeam}" />
+                                <Label FontSize="14" HorizontalOptions="Center" Text="{Binding StrCountry}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+
+    </ScrollView>
+</ContentPage>
